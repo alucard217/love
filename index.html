@@ -79,7 +79,8 @@ import * as THREE from 'three';
 const LANGS = [
   ['Русский','Диана, Я тебя люблю'],
   ['Русский','Когда я вижу твои глаза, я хочу в них потеряться',['Когда я вижу твои глаза,','я хочу в них потеряться']],
-  ['Русский','Хочу нюхать твои волосы'],
+  ['Русский','Я куплю тебе мармеладки Харибо',['Я куплю тебе','мармеладки Харибо']],
+  ['Русский','Кофе много не пей, ладна??'],
   ['Русский','Хочу обнимать тебя сильно-сильно',['Хочу обнимать тебя','сильно-сильно']],
   ['English','I love you менын вкусняшкам'],['Français','Je t’aime, mon soleil'],['Español','Te amo, Diana, mi sol'],
   ['Italiano','Ti amo, Diana, sole mio'],['Deutsch','Ich liebe dich, mein Häschen'],['Português','Eu te amo, meu amor'],['日本語','愛してるよ、お姫様'],
@@ -92,7 +93,7 @@ const LANGS = [
   ['Română','Te iubesc, iepurașul meu'],['Lietuvių','Aš tave myliu, zuikuti'],['Latviešu','Es tevi mīlu, saulīt'],['Eesti','Ma armastan sind, jänkuke'],
   ['Bahasa Indonesia','Aku cinta kamu, sayangku'],['ไทย','ฉันรักเธอนะ ที่รัก'],['Kiswahili','Nakupenda, Diana'],['Esperanto','Mi amas vin, mia suno'],
 ];
-const OWN = 4; // первые фразы — личные, на русском
+const OWN = 5; // первые фразы — личные, на русском
 
 /* ---------- Палитра: персиковый закат, роза и сирень ---------- */
 const ramp = [0xffa98a, 0xff7f9c, 0xff5c9a, 0xe45cc0, 0xb07cff].map(c => new THREE.Color(c));
@@ -346,7 +347,7 @@ function build(){
   words = [...surf.map(p => make(p, 0)), ...inner.map(p => make(p, 1))];
 
   /* личные фразы стоят рядом на лицевой стороне сердца */
-  const spots = [[0, 0.42], [-0.12, 0.12], [0.12, -0.16], [0, -0.42]];
+  const spots = [[0, 0.45], [-0.14, 0.2], [0.14, -0.04], [-0.1, -0.27], [0.06, -0.48]];
   own = spots.map(([sx, sy], li) => {
     let best = null, score = Infinity;
     for (const w of words){
@@ -486,11 +487,12 @@ function pickWord(){
 const wideAngles = [[-0.45, 0.12], [0.5, -0.08], [-0.25, 0.22], [0.35, 0.15]];
 function tourStep(now){
   shotN++;
-  if (shotN % 5 === 0){                       // общий план с нового ракурса
-    const [a, l] = wideAngles[(shotN / 5 - 1) % wideAngles.length];
+  const cycle = shotN - OWN - 1;
+  if (cycle >= 0 && cycle % 5 === 0){         // общий план с нового ракурса
+    const [a, l] = wideAngles[(cycle / 5) % wideAngles.length];
     focus = null; goWide(3.4, a, l); cam.sway = -Math.sign(a);
     nextShot = now + 3.4 + 4; cap.classList.remove('close'); capAuto = true;
-    if (shotN === 5) ci = OWN;
+    if (cycle === 0) ci = OWN;
     nextCap();
     return;
   }
