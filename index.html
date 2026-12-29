@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Дианы</title>
+<meta name="theme-color" content="#0d0614">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Для Дианы ♥">
+<meta property="og:description" content="Открой, это тебе">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="preview.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0614;--ink:#fff0f4;--soft:#eab4cf;--acc:#ff7aa8;--warm:#ffb48f;--lilac:#b48cff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before,body::after{content:'';position:fixed;inset:-25%;pointer-events:none}
+body::before{background:
+  radial-gradient(ellipse 45% 40% at 38% 42%,rgba(255,92,150,.34),transparent 70%),
+  radial-gradient(ellipse 40% 38% at 66% 62%,rgba(150,90,255,.26),transparent 70%),
+  radial-gradient(ellipse 35% 30% at 58% 30%,rgba(255,160,120,.16),transparent 70%);
+  animation:aurora 22s ease-in-out infinite alternate}
+body::after{inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(8,3,14,.75) 100%)}
+@keyframes aurora{0%{transform:translate(-4%,2%) rotate(0deg) scale(1)}100%{transform:translate(4%,-3%) rotate(14deg) scale(1.12)}}
+canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab;z-index:1}
+canvas:active{cursor:grabbing}
+#stats{position:fixed;top:max(18px,env(safe-area-inset-top));left:22px;z-index:2;pointer-events:none;display:grid;gap:4px;padding:2px 0 2px 14px;border-left:2px solid transparent;border-image:linear-gradient(var(--warm),var(--acc),var(--lilac)) 1;opacity:0;transition:opacity 1.4s}
+body.ready #stats{opacity:1}
+#stats{padding:10px 16px 10px 14px;background:linear-gradient(90deg,rgba(13,6,20,.72),rgba(13,6,20,.35));border-radius:0 12px 12px 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#cap::before{content:'';position:absolute;left:0;right:0;top:-40px;bottom:-30px;z-index:-1;background:radial-gradient(ellipse 45% 60% at 50% 60%,rgba(13,6,20,.7),transparent 75%)}
+#stats div{display:flex;align-items:baseline;gap:8px}
+#stats b{font:600 20px/1.15 Manrope,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 0 14px rgba(255,122,168,.55),0 1px 6px rgba(10,3,16,.9)}
+#stats span{font-size:13px;color:var(--soft);text-shadow:0 1px 6px rgba(10,3,16,.9)}
+#cap{position:fixed;left:0;right:0;padding:0 16px;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;z-index:2;transition:opacity .6s,transform .6s,filter .6s}
+#cap.hide{opacity:0;transform:translateY(8px);filter:blur(4px)}
+#cap b{display:block;max-width:22em;margin:0 auto;text-wrap:balance;font:italic 500 clamp(26px,3.6vw,36px)/1.1 'Cormorant Garamond','Noto Serif',Georgia,serif;color:var(--ink);text-shadow:0 0 22px rgba(255,122,168,.75),0 0 40px rgba(180,140,255,.35),0 2px 12px rgba(10,3,16,.8)}
+#cap.close b{font-size:clamp(34px,5vw,52px)}
+#cap span{display:inline-block;margin-top:4px;font-size:13px;letter-spacing:.12em;color:var(--soft);text-shadow:0 1px 6px rgba(10,3,16,.9)}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;z-index:3;cursor:pointer;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 50%,#3a1236 0%,#1a0a24 50%,var(--bg) 100%);transition:opacity 1.6s ease,visibility 1.6s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#open{position:relative;width:120px;height:120px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;outline:none}
+#open::before,#open::after{content:'';position:absolute;inset:18px;border-radius:50%;border:1.5px solid rgba(255,140,190,.7);opacity:0}
+#intro.armed #open::before{animation:ripple 2.6s ease-out infinite}
+#intro.armed #open::after{animation:ripple 2.6s 1.3s ease-out infinite}
+#intro.gone #open{transform:scale(2.4);transition:transform 1.4s ease}
+#intro span{font:italic 500 20px/1 'Cormorant Garamond',Georgia,serif;color:var(--soft);opacity:0;transition:opacity 1.2s}
+#intro.armed span{opacity:.85}
+@keyframes ripple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+#intro i{font-style:normal;font-size:58px;line-height:1;background:linear-gradient(135deg,var(--warm),var(--acc),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,122,168,.8));animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%{transform:scale(1)}}
+@media (max-width:600px){#stats{left:14px;padding:8px 12px 8px 10px}#stats b{font-size:16px}#stats span{font-size:12px}#cap.close b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="intro"><button id="open" type="button" aria-label="Открыть"><i>♥</i></button><span>коснись</span></div>
+<aside id="stats" aria-live="off">
+  <div><b id="nW">0</b><span id="lW">признаний</span></div>
+  <div><b id="nL">0</b><span id="lL">букв</span></div>
+  <div><b id="nG">0</b><span id="lG">языков</span></div>
+</aside>
+<div id="cap" class="hide"><b id="capP" dir="auto"></b><span id="capL"></span></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- Признания ---------- */
+const LANGS = [
+  ['Русский','Диана, Я тебя люблю'],
+  ['Русский','Когда я вижу твои глаза, я хочу в них потеряться',['Когда я вижу твои глаза,','я хочу в них потеряться']],
+  ['Русский','Хочу нюхать твои волосы'],
+  ['Русский','Хочу обнимать тебя сильно-сильно',['Хочу обнимать тебя','сильно-сильно']],
+  ['English','I love you менын вкусняшкам'],['Français','Je t’aime, mon soleil'],['Español','Te amo, Diana, mi sol'],
+  ['Italiano','Ti amo, Diana, sole mio'],['Deutsch','Ich liebe dich, mein Häschen'],['Português','Eu te amo, meu amor'],['日本語','愛してるよ、お姫様'],
+  ['中文','我爱你，我的小太阳'],['한국어','사랑해, 내 햇살'],['العربية','أحبك يا روحي'],['فارسی','دوستت دارم، جانم'],
+  ['Türkçe','Seni seviyorum, canım'],['Polski','Kocham cię, słoneczko'],['Ελληνικά','Σ’ αγαπώ, Ντιάνα'],['ქართული','მიყვარხარ, ჩემო მზეო'],
+  ['Հայերեն','Սիրում եմ քեզ, իմ արևիկ'],['Українська','Я тебе кохаю, зайчику'],['Беларуская','Я цябе кахаю, сонейка'],['Қазақша','Мен сені сүйемін, жаным'],
+  ['Татарча','Мин сине яратам, җаным'],['Oʻzbekcha','Men seni sevaman, jonim'],['Azərbaycanca','Səni sevirəm, canım'],['Български','Обичам те, Диана'],
+  ['Српски','Волим те, сунце моје'],['Čeština','Miluji tě, zajíčku'],['Nederlands','Ik hou van jou, zonnestraaltje'],['Svenska','Jag älskar dig, mitt solsken'],
+  ['Norsk','Jeg elsker deg, Diana'],['Suomi','Rakastan sinua, pupuseni'],['Íslenska','Ég elska þig, sólin mín'],['Magyar','Szeretlek, nyuszikám'],
+  ['Română','Te iubesc, iepurașul meu'],['Lietuvių','Aš tave myliu, zuikuti'],['Latviešu','Es tevi mīlu, saulīt'],['Eesti','Ma armastan sind, jänkuke'],
+  ['Bahasa Indonesia','Aku cinta kamu, sayangku'],['ไทย','ฉันรักเธอนะ ที่รัก'],['Kiswahili','Nakupenda, Diana'],['Esperanto','Mi amas vin, mia suno'],
+];
+const OWN = 4; // первые фразы — личные, на русском
+
+/* ---------- Палитра: персиковый закат, роза и сирень ---------- */
+const ramp = [0xffa98a, 0xff7f9c, 0xff5c9a, 0xe45cc0, 0xb07cff].map(c => new THREE.Color(c));
+function rampAt(t, out = new THREE.Color()){
+  const x = THREE.MathUtils.clamp(t, 0, 1) * (ramp.length - 1), i = Math.min(Math.floor(x), ramp.length - 2);
+  return out.copy(ramp[i]).lerp(ramp[i + 1], x - i);
+}
+const cream = new THREE.Color(0xfff1ea);
+const palette = [0xffb48f, 0xff8fb0, 0xff6fa3, 0xf58ad0, 0xc9a2ff, 0xfff1ea].map(c => new THREE.Color(c));
+const anyCol = () => palette[Math.floor(Math.random() * palette.length)];
+
+/* ---------- Сцена ---------- */
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 200);
+const FOV = 35;
+function fit(){
+  const W = innerWidth, H = innerHeight;
+  renderer.setSize(W, H); camera.aspect = W / H;
+  const t = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  wideDist = Math.max(6 / (2 * t), 5.4 / (2 * t * camera.aspect));
+  if (cam && cam.wide){ cam.toP.setLength(wideDist); }
+  camera.updateProjectionMatrix();
+}
+let wideDist = 9, cam = null;
+fit(); addEventListener('resize', fit);
+
+function radialTex(stops){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(64,64,0,64,64,64);
+  stops.forEach(([o,col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+const dotTex = radialTex([[0,'rgba(255,255,255,1)'],[0.3,'rgba(255,255,255,.7)'],[1,'rgba(255,255,255,0)']]);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: radialTex([[0,'rgba(255,120,170,1)'],[0.35,'rgba(220,80,160,.38)'],[0.7,'rgba(140,80,220,.12)'],[1,'rgba(100,50,180,0)']]),
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:0}));
+glow.scale.set(10, 10, 1); glow.position.z = -3; scene.add(glow);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: radialTex([[0,'rgba(255,190,150,.8)'],[0.4,'rgba(255,140,150,.2)'],[1,'rgba(255,120,150,0)']]),
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:0}));
+halo.scale.set(6, 6, 1); halo.position.set(-0.8, 1, -2.5); scene.add(halo);
+
+/* звёзды с мерцанием */
+const stars = (() => {
+  const n = 1100, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), ph = new Float32Array(n);
+  for (let i = 0; i < n; i++){
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(18 + Math.random() * 25);
+    pos.set([v.x, v.y, v.z], i * 3);
+    const c = anyCol(); col.set([c.r, c.g, c.b], i * 3); ph[i] = Math.random() * 6.28;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('aPh', new THREE.BufferAttribute(ph, 1));
+  const m = new THREE.ShaderMaterial({
+    uniforms: {map: {value: dotTex}, time: {value: 0}, px: {value: renderer.getPixelRatio()}},
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute vec3 aCol; attribute float aPh; uniform float time; uniform float px;
+      varying vec3 vCol; varying float vA;
+      void main(){
+        vCol = aCol; vA = 0.35 + 0.65 * (0.5 + 0.5 * sin(time * (0.6 + fract(aPh) * 1.4) + aPh));
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = px * (60.0 + 60.0 * fract(aPh * 3.1)) / -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform sampler2D map; varying vec3 vCol; varying float vA;
+      void main(){ float a = texture2D(map, gl_PointCoord).a * vA * 0.8; gl_FragColor = vec4(vCol, a);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const p = new THREE.Points(g, m); scene.add(p); return p;
+})();
+
+/* ---------- Лепестки ---------- */
+const petalTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 40, 2, 32, 32, 30);
+  gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,.2)');
+  g.fillStyle = gr; g.beginPath();
+  g.moveTo(32, 60); g.bezierCurveTo(4, 40, 10, 8, 32, 6); g.bezierCurveTo(54, 8, 60, 40, 32, 60); g.fill();
+  return new THREE.CanvasTexture(c);
+})();
+const petals = Array.from({length: 28}, () => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: petalTex, color: rampAt(Math.random()), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.18 + Math.random() * 0.22}));
+  const k = 0.08 + Math.random() * 0.14; s.scale.set(k, k, 1);
+  s.position.set((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 10, -4 + Math.random() * 7);
+  s.userData = {o: s.material.opacity, v: 0.15 + Math.random() * 0.25, ph: Math.random() * 6.28, r: (Math.random() - 0.5) * 1.2};
+  scene.add(s); return s;
+});
+function updatePetals(now, dt){
+  for (const s of petals){
+    const d = s.userData;
+    s.position.y -= d.v * dt; s.position.x += Math.sin(now * 0.7 + d.ph) * 0.25 * dt;
+    s.material.rotation += d.r * dt;
+    s.material.opacity = d.o * (1 - 0.8 * focusAmt) * THREE.MathUtils.smoothstep(s.position.distanceTo(camera.position), 2, 5);
+    if (s.position.y < -5.5){ s.position.y = 5.5; s.position.x = (Math.random() - 0.5) * 14; }
+  }
+}
+
+/* ---------- Орбита из светящейся пыли ---------- */
+const orbit = (() => {
+  const n = 420, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, r = 3.1 + (Math.random() - 0.5) * 0.5;
+    pos.set([Math.cos(a) * r, (Math.random() - 0.5) * 0.12, Math.sin(a) * r], i * 3);
+    const c = rampAt(0.5 + 0.5 * Math.sin(a)); col.set([c.r, c.g, c.b], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({size: 0.1, map: dotTex, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending}));
+  const holder = new THREE.Group(); holder.rotation.set(0.32, 0, -0.22); holder.add(p); scene.add(holder);
+  return p;
+})();
+
+/* ---------- Форма сердца ---------- */
+const S = 1.75;
+const F = (x,y,z) => { const a = x*x + 2.25*y*y + z*z - 1; return a*a*a - x*x*z*z*z - 0.1125*y*y*z*z*z; };
+function radius(dx, dy, dz){
+  let r0 = 0, r = 0.02;
+  for (; r < 2.6; r += 0.02){ if (F(dx*r, dy*r, dz*r) > 0) break; r0 = r; }
+  let lo = r0, hi = r;
+  for (let i = 0; i < 22; i++){ const m = (lo + hi) / 2; if (F(dx*m, dy*m, dz*m) > 0) hi = m; else lo = m; }
+  return (lo + hi) / 2;
+}
+function heartPoints(nSurf, nIn){
+  const sph = new THREE.IcosahedronGeometry(1, 30).getAttribute('position');
+  const cache = new Map(), V = [];
+  for (let i = 0; i < sph.count; i++){
+    const x = sph.getX(i), y = sph.getY(i), z = sph.getZ(i);
+    const k = x.toFixed(5) + ',' + y.toFixed(5) + ',' + z.toFixed(5);
+    let r = cache.get(k); if (r === undefined){ r = radius(x, z, y); cache.set(k, r); }
+    V.push(new THREE.Vector3(x * r * S, y * r * S, z * r * S));
+  }
+  const box = new THREE.Box3().setFromPoints(V), c = box.getCenter(new THREE.Vector3());
+  V.forEach(v => v.sub(c));
+  const tris = [], cum = []; let tot = 0;
+  for (let i = 0; i < V.length; i += 3){
+    tot += new THREE.Vector3().subVectors(V[i+1], V[i]).cross(new THREE.Vector3().subVectors(V[i+2], V[i])).length() / 2;
+    tris.push(i); cum.push(tot);
+  }
+  const sample = () => {
+    const u = Math.random() * tot; let lo = 0, hi = cum.length - 1;
+    while (lo < hi){ const m = (lo + hi) >> 1; if (cum[m] < u) lo = m + 1; else hi = m; }
+    const i = tris[lo]; let a = Math.random(), b = Math.random(); if (a + b > 1){ a = 1 - a; b = 1 - b; }
+    return V[i].clone().multiplyScalar(1 - a - b).addScaledVector(V[i+1], a).addScaledVector(V[i+2], b);
+  };
+  /* поверхность: равномерно, через сетку (blue noise) */
+  const minD = Math.sqrt(tot / nSurf) * 0.62, d2 = minD * minD, grid = new Map(), cell = p => [Math.floor(p.x/minD), Math.floor(p.y/minD), Math.floor(p.z/minD)];
+  const surf = [];
+  for (let t = 0; t < nSurf * 40 && surf.length < nSurf; t++){
+    const p = sample(), [cx, cy, cz] = cell(p); let ok = true;
+    for (let dx = -1; dx <= 1 && ok; dx++) for (let dy = -1; dy <= 1 && ok; dy++) for (let dz = -1; dz <= 1 && ok; dz++){
+      const arr = grid.get(`${cx+dx},${cy+dy},${cz+dz}`); if (arr && arr.some(q => q.distanceToSquared(p) < d2)) ok = false;
+    }
+    if (!ok) continue;
+    surf.push(p); const k = `${cx},${cy},${cz}`; (grid.get(k) || grid.set(k, []).get(k)).push(p);
+  }
+  /* объём: слои внутри сердца */
+  const inner = [];
+  for (let i = 0; i < nIn; i++) inner.push(sample().multiplyScalar(0.18 + 0.74 * Math.cbrt(Math.random())));
+  return {surf, inner, R: box.getSize(new THREE.Vector3()).length() / 2, H: box.getSize(new THREE.Vector3()).y / 2};
+}
+
+/* ---------- Атлас со всеми фразами ---------- */
+function buildAtlas(){
+  /* высокое разрешение: слова остаются чёткими даже вблизи */
+  const maxT = renderer.capabilities.maxTextureSize, W = Math.min(maxT, 4096);
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  let fs = 144, font, rowH, lead, items, y, shelf;
+  for (;; fs -= 16){
+    font = `italic 600 ${fs}px 'Cormorant Garamond','Noto Serif','Noto Sans',serif`;
+    g.font = font; rowH = Math.ceil(fs * 1.55); lead = Math.ceil(fs * 1.15); items = []; y = 0; shelf = 0;
+    let x = 0;
+    for (const [, t, br] of LANGS){
+      const lines = br || [t];
+      const w = Math.ceil(Math.max(...lines.map(l => g.measureText(l).width))) + Math.ceil(fs * 0.7);
+      const ph = rowH + lead * (lines.length - 1);
+      if (x + w > W){ x = 0; y += shelf; shelf = 0; }
+      items.push({t, lines, x, y, w, ph}); x += w; shelf = Math.max(shelf, ph);
+    }
+    if (THREE.MathUtils.ceilPowerOfTwo(y + shelf) <= Math.min(maxT, 4096) || fs <= 48) break;
+  }
+  c.width = W; c.height = THREE.MathUtils.ceilPowerOfTwo(y + shelf);
+  g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  for (const it of items){
+    g.direction = /[\u0590-\u08FF]/.test(it.t) ? 'rtl' : 'ltr';
+    it.lines.forEach((l, k) => {
+      const cx = it.x + it.w / 2, cy = it.y + rowH / 2 + k * lead;
+      g.shadowColor = 'rgba(255,120,180,.85)'; g.shadowBlur = fs * 0.22;
+      g.fillText(l, cx, cy);
+      g.shadowBlur = 0; g.fillText(l, cx, cy);
+    });
+    it.uv = [it.x / W, 1 - (it.y + it.ph) / c.height, it.w / W, it.ph / c.height];
+    it.aspect = it.w / rowH; it.tall = it.ph / rowH;
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return {tex, items};
+}
+
+/* ---------- Слова (один инстанс-меш) ---------- */
+const heart = new THREE.Group(); scene.add(heart);
+const inOut = k => k < 0.5 ? 4*k*k*k : 1 - (-2*k + 2) ** 3 / 2;
+const outC = k => 1 - (1 - k) ** 3;
+const sine = k => 0.5 - 0.5 * Math.cos(Math.PI * k);
+const clock = new THREE.Clock();
+let words = [], own = [], R = 2.5, HH = 2, assembledAt = -1, mesh, A;
+
+function cloudPos(v, rMin, rMax){
+  v.randomDirection().multiplyScalar(rMin + Math.random() * (rMax - rMin));
+  v.x *= THREE.MathUtils.clamp(camera.aspect, 0.6, 1.6); v.z *= 0.7;
+  return v;
+}
+/* начальное облако — широкая спираль вокруг будущего сердца */
+function spiralPos(v){
+  const arm = Math.floor(Math.random() * 3), t = Math.random();
+  const a = arm * 2.094 + t * 4.2 + (Math.random() - 0.5) * 0.9, r = 3.5 + t * 7;
+  v.set(Math.cos(a) * r, (Math.random() - 0.5) * (2 + t * 5), Math.sin(a) * r * 0.6);
+  return v;
+}
+function build(){
+  const phone = Math.min(innerWidth, innerHeight) < 600;
+  const {surf, inner, R: r, H} = heartPoints(phone ? 650 : 1000, phone ? 350 : 600); R = r; HH = H;
+  const {tex, items} = buildAtlas();
+  const setPhrase = (w, li, k = 1) => {
+    const it = items[li], h = w.baseH * k * (li === 0 ? 1.25 : li < OWN ? 1.05 : 1);
+    Object.assign(w, {li, it, letters: [...it.t].filter(ch => /\p{L}/u.test(ch)).length, w: h * it.aspect, h: h * it.tall});
+    return w;
+  };
+  const pickLang = () => {
+    const r = Math.random();
+    if (r < 0.11) return 0;
+    if (r < 0.17) return 1 + Math.floor(Math.random() * (OWN - 1));
+    return OWN + Math.floor(Math.random() * (items.length - OWN));
+  };
+  const make = (home, layer) => {
+    const tone = THREE.MathUtils.clamp(0.5 - home.y / (2 * HH) + home.x / (6 * R) + (Math.random() - 0.5) * 0.35, 0, 1);
+    const col = rampAt(tone).lerp(cream, Math.random() < 0.12 ? 0.6 : Math.random() * 0.15);
+    return setPhrase({home, hl:0, tone, col, layer,
+      baseH: (layer ? 0.075 + Math.random() * 0.03 : 0.095 + Math.random() * 0.03) * (phone ? 1.1 : 1),
+      scat: spiralPos(new THREE.Vector3()), cur: new THREE.Vector3(), z: 0, a: 0,
+      e:0, from:0, to:0, t0:0, dur:1, ease:inOut, ph:Math.random() * 6.28, fr:0.3 + Math.random() * 0.4, swirl:2 + Math.random() * 2.5}, pickLang());
+  };
+  words = [...surf.map(p => make(p, 0)), ...inner.map(p => make(p, 1))];
+
+  /* личные фразы стоят рядом на лицевой стороне сердца */
+  const spots = [[0, 0.42], [-0.12, 0.12], [0.12, -0.16], [0, -0.42]];
+  own = spots.map(([sx, sy], li) => {
+    let best = null, score = Infinity;
+    for (const w of words){
+      if (w.layer || w.home.z <= 0 || w.own) continue;
+      const s = Math.hypot(w.home.x - sx * R, w.home.y - sy * R) - w.home.z * 0.15;
+      if (s < score){ score = s; best = w; }
+    }
+    best.own = true; best.col = new THREE.Color(0xffd9c8);
+    return setPhrase(best, li, 1.15);
+  });
+
+  const n = words.length, geo = new THREE.InstancedBufferGeometry();
+  const base = new THREE.PlaneGeometry(1, 1);
+  geo.index = base.index; geo.setAttribute('position', base.getAttribute('position')); geo.setAttribute('uv', base.getAttribute('uv'));
+  A = {
+    off: new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3),
+    rect: new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4),
+    size: new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2),
+    col: new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3),
+    alpha: new THREE.InstancedBufferAttribute(new Float32Array(n), 1),
+  };
+  for (const a of Object.values(A)) a.setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aOff', A.off); geo.setAttribute('aRect', A.rect); geo.setAttribute('aSize', A.size);
+  geo.setAttribute('aCol', A.col); geo.setAttribute('aAlpha', A.alpha);
+  geo.instanceCount = n;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {map: {value: tex}},
+    transparent: true, depthWrite: false,
+    vertexShader: `
+      attribute vec3 aOff; attribute vec4 aRect; attribute vec2 aSize; attribute vec3 aCol; attribute float aAlpha;
+      varying vec2 vUv; varying vec3 vCol; varying float vA;
+      void main(){
+        vUv = aRect.xy + uv * aRect.zw; vCol = aCol; vA = aAlpha;
+        vec4 mv = modelViewMatrix * vec4(aOff, 1.0);
+        mv.xy += position.xy * aSize;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform sampler2D map; varying vec2 vUv; varying vec3 vCol; varying float vA;
+      void main(){
+        vec4 t = texture2D(map, vUv);
+        float a = t.a * vA; if (a < 0.01) discard;
+        gl_FragColor = vec4(t.rgb * vCol, a);
+        #include <colorspace_fragment>
+      }`,
+  });
+  mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; heart.add(mesh);
+}
+function assemble(base){
+  const now = clock.getElapsedTime();
+  words.forEach(w => {
+    /* сборка идёт по спирали: от центра наружу с закручиванием */
+    const ang = (Math.atan2(w.home.y, w.home.x) + Math.PI) / (Math.PI * 2);
+    const rad = Math.min(1, w.home.length() / R);
+    const order = rad * 0.65 + ang * 0.35;
+    Object.assign(w, {from:w.e, to:1, t0:now + base + order * 2.4 + Math.random() * 0.9, dur:2.3 + Math.random() * 0.7, ease:inOut});
+  });
+  assembledAt = now + base + 2.4 + 0.9 + 3;
+}
+let burstT = 0;
+function burst(){
+  const now = clock.getElapsedTime();
+  words.forEach(w => {
+    cloudPos(w.scat, 3.5, 9);
+    const delay = Math.min(1, w.home.length() / R) * 0.35;
+    Object.assign(w, {from:w.e, to:0, t0:now + delay, dur:1 + Math.random() * 0.5, ease:outC});
+  });
+  emit(260, 4); ring();
+  assembledAt = -1; kick = 1;
+  goWide(1.4); mode = 'spin'; settle = null; focus = null; vel = 1.2; tiltT = 0; cap.classList.remove('close'); capAuto = true;
+  ci = 0; nextCap(); capNext = Infinity;
+  clearTimeout(burstT); burstT = setTimeout(() => assemble(0), 1600);
+}
+
+/* ---------- Камера и облёт ---------- */
+let mode = 'spin', settle = null, focus = null, nextShot = 0, shotN = 0, lastLangs = [], lastTouch = 0, kick = 0;
+cam = {fromP:new THREE.Vector3(0,0,wideDist), toP:new THREE.Vector3(0,0,wideDist), fromL:new THREE.Vector3(), toL:new THREE.Vector3(),
+  arc:new THREE.Vector3(), drift:new THREE.Vector3(), t0:0, dur:0.001, wide:true, roll:0, sway:0};
+const camLook = new THREE.Vector3();
+function camTo(p, l, dur, arcAmt, wide){
+  cam.fromP.copy(tgtP.lengthSq() ? tgtP : camera.position); cam.fromL.copy(tgtL);
+  cam.toP.copy(p); cam.toL.copy(l); cam.t0 = clock.getElapsedTime(); cam.dur = dur; cam.wide = wide;
+  const side = Math.random() < 0.5 ? -1 : 1;
+  cam.arc.set(side, (Math.random() - 0.3) * 0.8, 0.5).normalize().multiplyScalar(arcAmt);
+  cam.drift.set(side * 0.05, (Math.random() - 0.5) * 0.03, -0.03);
+  cam.roll = side * 0.035; cam.sway = 0;
+  if (wide){ cam.drift.set(0, 0, 0); cam.roll = 0; cam.sway = side; }
+}
+function goWide(dur, angle = 0, lift = 0){
+  const p = new THREE.Vector3(Math.sin(angle), lift, Math.cos(angle)).setLength(wideDist);
+  camTo(p, new THREE.Vector3(), dur, 0.6, true);
+}
+/* плавное сглаживание (critically damped spring) */
+function damp(cur, target, vel, T, dt){
+  const o = 2 / T, x = o * dt, ex = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+  for (const c of ['x','y','z']){
+    const ch = cur[c] - target[c], tmp = (vel[c] + o * ch) * dt;
+    vel[c] = (vel[c] - o * tmp) * ex; cur[c] = target[c] + (ch + tmp) * ex;
+  }
+}
+const tgtP = new THREE.Vector3(), tgtL = new THREE.Vector3(), velP = new THREE.Vector3(), velL = new THREE.Vector3(), _o = new THREE.Vector3();
+let camInit = false, roll = 0, fovNow = FOV;
+function updateCamera(now, dt){
+  const k = THREE.MathUtils.clamp((now - cam.t0) / cam.dur, 0, 1), e = sine(k);
+  tgtP.lerpVectors(cam.fromP, cam.toP, e).addScaledVector(cam.arc, Math.sin(Math.PI * k));
+  tgtL.lerpVectors(cam.fromL, cam.toL, e);
+  const t = Math.max(0, now - cam.t0 - cam.dur * 0.5), ease = t * t / (t + 2);
+  if (cam.wide){
+    /* общий план: камера медленно обходит сердце по дуге */
+    const amt = mode === 'tour' ? 0.07 : 0.025;
+    tgtP.applyAxisAngle(up, cam.sway * Math.min(ease * amt, 0.6));
+    tgtP.y += Math.sin(now * 0.25) * 0.18;
+  } else {
+    /* крупный план: боковой проезд с лёгким наездом */
+    _o.subVectors(tgtP, tgtL);
+    _o.applyAxisAngle(up, cam.drift.x * ease * 1.2);
+    tgtP.copy(tgtL).addScaledVector(_o, 1 - Math.min(ease * 0.012, 0.08));
+    tgtP.y += cam.drift.y * ease;
+  }
+  if (!camInit){ camera.position.copy(tgtP); camLook.copy(tgtL); camInit = true; }
+  damp(camera.position, tgtP, velP, 0.95, dt);
+  damp(camLook, tgtL, velL, 0.75, dt);
+  camera.lookAt(camLook);
+  roll += (cam.roll * Math.sin(Math.PI * Math.min(1, (now - cam.t0) / (cam.dur + 3))) - roll) * 0.04;
+  camera.rotateZ(roll);
+  kick *= Math.exp(-dt * 2.2);
+  const fovT = FOV + kick * 9 + (cam.wide ? 0 : -3);
+  fovNow += (fovT - fovNow) * Math.min(1, dt * 3);
+  if (Math.abs(camera.fov - fovNow) > 0.001){ camera.fov = fovNow; camera.updateProjectionMatrix(); }
+}
+function pickWord(){
+  const pool = words.filter(w => !w.layer && w.li >= OWN && w.home.z > R * 0.12 && !lastLangs.includes(w.li) && Math.abs(w.home.x) < R * 0.75);
+  const w = pool[Math.floor(Math.random() * pool.length)] || words[0];
+  lastLangs.push(w.li); if (lastLangs.length > 12) lastLangs.shift();
+  return w;
+}
+const wideAngles = [[-0.45, 0.12], [0.5, -0.08], [-0.25, 0.22], [0.35, 0.15]];
+function tourStep(now){
+  shotN++;
+  if (shotN % 5 === 0){                       // общий план с нового ракурса
+    const [a, l] = wideAngles[(shotN / 5 - 1) % wideAngles.length];
+    focus = null; goWide(3.4, a, l); cam.sway = -Math.sign(a);
+    nextShot = now + 3.4 + 4; cap.classList.remove('close'); capAuto = true;
+    if (shotN === 5) ci = OWN;
+    nextCap();
+    return;
+  }
+  const w = shotN <= OWN ? own[shotN - 1] : pickWord(); focus = w;
+  const P = w.home.clone().applyMatrix4(heart.matrixWorld);
+  const dir = P.clone().normalize().multiplyScalar(0.4).add(new THREE.Vector3(0, 0, 1)).normalize();
+  const fitDist = w.w * 1.3 * 1.25 / (2 * Math.tan(THREE.MathUtils.degToRad((FOV - 3) / 2)) * camera.aspect);
+  const dist = Math.max(1.7 + Math.random() * 0.35, fitDist * 1.08);
+  const pos = P.clone().addScaledVector(dir, dist);
+  const side = shotN % 2 ? 1 : -1;
+  pos.x += side * 0.18; pos.y += (shotN % 3 - 1) * 0.1;
+  const fromWide = cam.wide, dur = fromWide ? 3.6 : 2.8;
+  camTo(pos, P, dur, fromWide ? 1.1 : 0.55, false);
+  cam.drift.x = -side * 0.05;
+  nextShot = now + dur + (w.own ? 4.2 : 3.4); capAuto = false;
+  setTimeout(() => { if (focus === w){ showCap(LANGS[w.li]); cap.classList.add('close'); } }, dur * 600);
+}
+
+/* ---------- Искры ---------- */
+const PN = 1400, pPos = new Float32Array(PN*3), pCol = new Float32Array(PN*3), pVel = new Float32Array(PN*3), pLife = new Float32Array(PN), pMax = new Float32Array(PN), pBase = new Float32Array(PN*3);
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+const sparks = new THREE.Points(pGeo, new THREE.ShaderMaterial({
+  uniforms: {map: {value: dotTex}, px: {value: renderer.getPixelRatio()}, vh: {value: innerHeight}},
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    attribute vec3 color; uniform float px; uniform float vh; varying vec3 vCol;
+    void main(){
+      vCol = color;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      float live = step(0.002, max(color.r, max(color.g, color.b)));
+      gl_PointSize = live * min(0.11 * vh * px / -mv.z, 28.0 * px);
+      gl_Position = live > 0.0 ? projectionMatrix * mv : vec4(2.0, 2.0, 2.0, 1.0);
+    }`,
+  fragmentShader: `
+    uniform sampler2D map; varying vec3 vCol;
+    void main(){
+      float m = max(vCol.r, max(vCol.g, vCol.b));
+      float a = texture2D(map, gl_PointCoord).a * min(m, 1.0);
+      gl_FragColor = vec4(vCol / max(m, 0.001), a);
+      #include <colorspace_fragment>
+    }`,
+}));
+addEventListener('resize', () => { sparks.material.uniforms.vh.value = innerHeight; });
+sparks.frustumCulled = false; scene.add(sparks);
+let pi = 0;
+function spark(o, vx, vy, vz, c, life){
+  pPos.set([o.x, o.y, o.z], pi*3); pVel.set([vx, vy, vz], pi*3); pBase.set([c.r, c.g, c.b], pi*3);
+  pMax[pi] = pLife[pi] = life; pi = (pi + 1) % PN;
+}
+function emit(n, speed){
+  for (let i = 0; i < n; i++){
+    const w = words[Math.floor(Math.random() * words.length)];
+    const o = w.cur.clone().applyMatrix4(heart.matrixWorld);
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(speed * (0.3 + Math.random()));
+    spark(o, v.x, v.y, v.z, w.col, 0.8 + Math.random() * 1.2);
+  }
+}
+function ring(){
+  const o = new THREE.Vector3();
+  for (let i = 0; i < 180; i++){
+    const a = i / 180 * Math.PI * 2, s = 5 + Math.random() * 0.6;
+    spark(o, Math.cos(a) * s, Math.sin(a) * s, (Math.random() - 0.5) * 0.4, rampAt(0.5 + 0.5 * Math.sin(a)), 1.3);
+  }
+}
+const _ray = new THREE.Vector3();
+function touchPoint(x, y){
+  _ray.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
+  return camera.position.clone().addScaledVector(_ray, Math.max(1, camera.position.distanceTo(camLook) * 0.75));
+}
+/* искры от касания */
+function bloom(x, y, n = 46){
+  const o = touchPoint(x, y), s = camera.position.distanceTo(o) * 0.3;
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, v = s * (0.3 + Math.random());
+    spark(o, Math.cos(a) * v, Math.sin(a) * v, (Math.random() - 0.5) * s * 0.5, rampAt(Math.random()), 0.8 + Math.random() * 0.8);
+  }
+}
+function trail(x, y){
+  const o = touchPoint(x, y), s = camera.position.distanceTo(o) * 0.05;
+  for (let i = 0; i < 3; i++) spark(o, (Math.random() - 0.5) * s, Math.random() * s, 0, rampAt(x / innerWidth), 0.7 + Math.random() * 0.6);
+}
+/* светлячки, которые сами поднимаются от сердца */
+let emberT = 0;
+function embers(dt){
+  emberT -= dt; if (emberT > 0) return;
+  emberT = 0.04;
+  const w = words[Math.floor(Math.random() * words.length)];
+  if (w.e < 0.95 || w.layer) return;
+  const o = w.cur.clone().applyMatrix4(heart.matrixWorld);
+  spark(o, o.x * 1.1 + (Math.random() - 0.5) * 0.6, 1.2 + Math.random() * 1.2, o.z * 1.1, w.col.clone().lerp(cream, 0.4), 2.2 + Math.random() * 1.5);
+}
+function updateParticles(dt){
+  const drag = Math.pow(0.96, dt * 60);
+  for (let i = 0; i < PN; i++){
+    if (pLife[i] <= 0){ pCol[i*3] = pCol[i*3+1] = pCol[i*3+2] = 0; continue; }
+    pLife[i] -= dt; const f = Math.max(pLife[i], 0) / pMax[i];
+    for (let k = 0; k < 3; k++){ pVel[i*3+k] *= drag; pPos[i*3+k] += pVel[i*3+k] * dt; pCol[i*3+k] = pBase[i*3+k] * f; }
+    pVel[i*3+1] += 0.8 * dt;
+  }
+  pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
+}
+
+/* ---------- Подпись с переводами ---------- */
+const cap = document.getElementById('cap'), capP = document.getElementById('capP'), capL = document.getElementById('capL');
+let ci = 0, capAuto = true, capT = 0, capNext = Infinity;
+function showCap([l, t]){
+  cap.classList.add('hide'); clearTimeout(capT);
+  capT = setTimeout(() => { capP.textContent = t; capL.textContent = l; cap.classList.remove('hide'); }, 600);
+}
+function nextCap(){
+  const i = ci++ % LANGS.length, e = LANGS[i];
+  showCap(e);
+  capNext = clock.getElapsedTime() + Math.max(2.8, 1.6 + e[1].length * 0.06) + (i < OWN ? 0.8 : 0);
+}
+
+/* ---------- Вращение и нажатие ---------- */
+let rotY = 0, vel = 0.25, down = null, tilt = 0, tiltT = 0;
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY, lx:e.clientX, moved:false}; cv.setPointerCapture(e.pointerId); bloom(e.clientX, e.clientY, 18); });
+let lastSpark = 0;
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse' && mode !== 'tour' && mode !== 'settle') tiltT = (e.clientY / innerHeight * 2 - 1) * 0.25;
+  if (!down) return;
+  if (down.moved && e.timeStamp - lastSpark > 30){ lastSpark = e.timeStamp; trail(e.clientX, e.clientY); }
+  const dx = e.clientX - down.lx; down.lx = e.clientX;
+  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6){
+    down.moved = true;
+    if (mode === 'tour' || mode === 'settle'){        // пользователь взял управление
+      mode = 'free'; settle = null; focus = null; goWide(1.2); cap.classList.remove('close'); capAuto = true;
+    }
+  }
+  if (down.moved){ rotY += dx * 0.008; vel = dx * 0.5; lastTouch = clock.getElapsedTime(); if (capNext === Infinity) capNext = lastTouch; }
+});
+const _p = new THREE.Vector3();
+function onHeart(x, y){
+  if (focus) return true;
+  _p.set(0, 0, 0).project(camera);
+  const cx = (_p.x + 1) / 2 * innerWidth, cy = (1 - _p.y) / 2 * innerHeight;
+  const r = R * 0.8 / (camera.position.length() * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * innerHeight / 2;
+  return Math.hypot(x - cx, y - cy) < r;
+}
+cv.addEventListener('pointerup', e => {
+  if (down && !down.moved){
+    if (onHeart(e.clientX, e.clientY)) burst();
+    else { bloom(e.clientX, e.clientY, 60); nudge = 1; }
+  }
+  down = null;
+});
+cv.addEventListener('pointercancel', () => { down = null; });
+let nudge = 0;
+
+/* ---------- Цикл ---------- */
+const BEAT = 1.3;
+const beat = t => { const p = t % BEAT; return Math.exp(-(((p - 0.08) / 0.07) ** 2)) + 0.6 * Math.exp(-(((p - 0.35) / 0.08) ** 2)); };
+const up = new THREE.Vector3(0, 1, 0), _w = new THREE.Vector3(), _t = new THREE.Vector3(), _view = new THREE.Vector3(), _c = new THREE.Color(), _inv = new THREE.Matrix4();
+let focusAmt = 0, beatAmt = 0.05, shownW = 0, shownL = 0, shownG = 0, orbitA = 0, bobAmt = 1;
+const langSet = new Set(), nW = document.getElementById('nW'), nL = document.getElementById('nL'), nG = document.getElementById('nG');
+const fmt = new Intl.NumberFormat('ru-RU'), plural = new Intl.PluralRules('ru-RU');
+const labels = {
+  nW: [document.getElementById('lW'), {one:'признание', few:'признания', many:'признаний'}],
+  nL: [document.getElementById('lL'), {one:'буква', few:'буквы', many:'букв'}],
+  nG: [document.getElementById('lG'), {one:'язык', few:'языка', many:'языков'}],
+};
+function setNum(el, v){
+  const n = Math.round(v), t = fmt.format(n);
+  if (el.textContent === t) return;
+  el.textContent = t;
+  const [lab, forms] = labels[el.id], s = forms[plural.select(n)] || forms.many;
+  if (lab.textContent !== s) lab.textContent = s;
+}
+let last = 0, glowNow = 0, order = [];
+
+function loop(){
+  const now = clock.getElapsedTime(), dt = Math.min(now - last, 0.05); last = now;
+  const whole = assembledAt > 0 && now > assembledAt;
+  if (mode === 'spin' || mode === 'free'){
+    if (!down){ vel += (0.22 - vel) * 0.02; rotY += vel * dt; }
+    if (whole && !down && (mode === 'spin' || now - lastTouch > 5)){   // разворот к зрителю
+      const TAU = Math.PI * 2, a = rotY, b2 = Math.ceil((rotY + 0.5) / TAU) * TAU;
+      const dur = THREE.MathUtils.clamp((b2 - a) * 1.1, 2, 4);
+      settle = {a, b:b2, t0:now, dur, m0:THREE.MathUtils.clamp(vel * dur / (b2 - a), 0, 3)};
+      mode = 'settle';
+    }
+  }
+  if (mode === 'settle'){
+    const k = THREE.MathUtils.clamp((now - settle.t0) / settle.dur, 0, 1);
+    const h = (k**3 - 2*k*k + k) * settle.m0 + (-2*k**3 + 3*k*k);
+    rotY = settle.a + (settle.b - settle.a) * h; tiltT = 0;
+    if (now > settle.t0 + settle.dur + 1.5){ mode = 'tour'; nextShot = now; shotN = 0; }
+  }
+  if (mode === 'tour' && now >= nextShot) tourStep(now);
+  tilt += (tiltT - tilt) * 0.05;
+  heart.rotation.set(tilt, rotY, 0);
+  const b = whole ? beat(now - assembledAt) : 0;
+  beatAmt += ((focus ? 0 : 0.045) - beatAmt) * 0.03;
+  nudge *= Math.exp(-dt * 3);
+  heart.scale.setScalar(1 + beatAmt * b + nudge * 0.04);
+  bobAmt += ((mode === 'tour' || mode === 'settle' ? 0 : 1) - bobAmt) * 0.03;
+  heart.position.y = Math.sin(now * 0.6) * 0.06 * bobAmt;
+  updateCamera(now, Math.max(dt, 1e-4));
+  heart.updateMatrixWorld();
+  _inv.copy(heart.matrixWorld).invert();
+  _view.copy(camera.position).normalize();
+  const fadeIn = THREE.MathUtils.clamp(now / 1.8, 0, 1);
+  focusAmt += ((focus ? 1 : 0) - focusAmt) * 0.04;
+  let sum = 0, cW = 0, cL = 0; langSet.clear();
+  for (const w of words){
+    const k = THREE.MathUtils.clamp((now - w.t0) / w.dur, 0, 1);
+    w.e = w.from + (w.to - w.from) * w.ease(k);
+    const f = 1 - w.e;
+    w.cur.lerpVectors(w.scat, w.home, w.e).applyAxisAngle(up, f * w.swirl);
+    w.cur.x += Math.sin(now * w.fr + w.ph) * 0.25 * f;
+    w.cur.y += Math.cos(now * w.fr * 0.8 + w.ph) * 0.25 * f;
+    _w.copy(w.cur).applyMatrix4(heart.matrixWorld);
+    w.d = _w.distanceTo(camera.position);
+    const depth = THREE.MathUtils.smoothstep(_w.dot(_view), -R * 0.75, R * 0.75);   // задние слова тусклее
+    const solid = w.layer ? 0.08 + 0.55 * depth : 0.12 + 0.88 * depth;
+    w.hl += ((w === focus ? 1 : 0) - w.hl) * 0.05;
+    if (w.hl > 0.001){
+      _t.subVectors(camera.position, _w).normalize();
+      _w.addScaledVector(_t, 0.14 * w.hl); w.cur.copy(_w).applyMatrix4(_inv); w.d -= 0.14 * w.hl;
+    }
+    const near = THREE.MathUtils.smoothstep(w.d, 0.3 + 0.45 * focusAmt, 0.6 + 0.7 * focusAmt);
+    const base = (f * 0.5 + w.e * solid) * (1 - 0.75 * focusAmt);
+    w.a = fadeIn * Math.max(base * near, w.hl);
+    sum += w.e;
+    if (w.e > 0.97){ cW++; cL += w.letters; langSet.add(LANGS[w.li][0]); }
+  }
+  /* сортировка от дальних к ближним — правильная прозрачность */
+  if (order.length !== words.length) order = words.map((_, i) => i);
+  order.sort((i, j) => words[j].d - words[i].d);
+  const off = A.off.array, rect = A.rect.array, size = A.size.array, col = A.col.array, al = A.alpha.array;
+  const wave = whole ? ((now - assembledAt) % (BEAT * 2)) / (BEAT * 2) : -1;
+  for (let n = 0; n < order.length; n++){
+    const w = words[order[n]];
+    off[n*3] = w.cur.x; off[n*3+1] = w.cur.y; off[n*3+2] = w.cur.z;
+    rect[n*4] = w.it.uv[0]; rect[n*4+1] = w.it.uv[1]; rect[n*4+2] = w.it.uv[2]; rect[n*4+3] = w.it.uv[3];
+    const sc = 1 + 0.3 * w.hl;
+    size[n*2] = w.w * sc; size[n*2+1] = w.h * sc;
+    /* световая волна пробегает по сердцу сверху вниз */
+    const wy = 0.5 - w.home.y / (2 * HH);
+    const shine = wave < 0 ? 0 : Math.exp(-(((wy - wave * 1.3 + 0.15) / 0.12) ** 2)) * 0.45 * (1 - focusAmt);
+    const shimmer = 0.92 + 0.08 * Math.sin(now * 1.3 + w.ph);
+    _c.copy(w.col).lerp(cream, Math.min(1, shine + w.hl * 0.85)).multiplyScalar((shimmer + shine * 0.4) * (1 - 0.35 * focusAmt * (1 - w.hl)) + 0.4 * w.hl);
+    col[n*3] = _c.r; col[n*3+1] = _c.g; col[n*3+2] = _c.b;
+    al[n] = w.a;
+  }
+  for (const a of Object.values(A)) a.needsUpdate = true;
+  const fill = sum / words.length;
+  const target = 0.08 + 0.32 * fill + 0.25 * b;
+  glowNow += (target * (1 - 0.5 * focusAmt) - glowNow) * 0.08; glow.material.opacity = glowNow;
+  halo.material.opacity = glowNow * 0.6;
+  halo.position.x = Math.sin(now * 0.2) * 1.2;
+  orbitA += ((whole ? 0.75 : 0) * (1 - 0.8 * focusAmt) - orbitA) * 0.02;
+  orbit.material.opacity = orbitA; orbit.rotation.y = now * 0.12;
+  orbit.scale.setScalar(1 + b * 0.03);
+  shownW += (cW - shownW) * 0.12; shownL += (cL - shownL) * 0.12; shownG += (langSet.size - shownG) * 0.12;
+  setNum(nW, shownW); setNum(nL, shownL); setNum(nG, shownG);
+  if (capAuto && now >= capNext) nextCap();
+  stars.rotation.y = now * 0.01; stars.material.uniforms.time.value = now;
+  updatePetals(now, dt);
+  if (whole && focusAmt < 0.5) embers(dt);
+  updateParticles(dt);
+  renderer.render(scene, camera);
+}
+
+const intro = document.getElementById('intro');
+let wantsStart = false;
+intro.addEventListener('click', () => { wantsStart = true; }, {once: true});
+Promise.race([
+  Promise.all([document.fonts.load("italic 600 56px 'Cormorant Garamond'", 'Диана Diana'), document.fonts.ready]),
+  new Promise(r => setTimeout(r, 2500))
+]).catch(() => {}).then(() => {
+  build();
+  intro.classList.add('armed');
+  const start = () => {
+    clock.start(); last = 0;
+    /* вступление: камера подлетает издалека сбоку */
+    cam.fromP.set(-0.7, 0.35, 1).setLength(wideDist * 1.7);
+    cam.toP.set(0, 0, wideDist); cam.t0 = 0; cam.dur = 7; cam.sway = 1; cam.roll = 0.05;
+    cam.arc.set(0.4, 0.2, 0.3).multiplyScalar(1.5);
+    intro.classList.add('gone'); document.body.classList.add('ready');
+    renderer.setAnimationLoop(loop);
+    assemble(1.2);
+    nextCap(); capNext = Infinity;
+  };
+  if (wantsStart) start(); else intro.addEventListener('click', start, {once: true});
+});
+</script>
+</body>
+</html>
